@@ -1,0 +1,52 @@
+# Dataset Sources & Attribution
+
+## Primary Data Source
+
+**Dataset:** Google Analytics 4 Obfuscated Sample Ecommerce
+
+**Provider:** Google
+
+**Platform:** Google BigQuery Public Datasets
+
+**BigQuery Dataset ID:**
+`bigquery-public-data.ga4_obfuscated_sample_ecommerce`
+
+**Original Data Period:**
+November 1, 2020 – January 31, 2021
+
+**Period Used in This Project:**
+November 2020
+
+**Website Represented:**
+Google Merchandise Store
+
+## Dataset Description
+
+This project uses sample Google Analytics 4 ecommerce event data representing user interactions with the Google Merchandise Store.
+
+The dataset contains obfuscated event-level analytics data, including user interactions, sessions, device information, geographic attributes, traffic sources, and ecommerce transactions.
+
+## Data Processing
+
+The original event-level data was transformed using Python into analytical fact and dimension tables for Power BI reporting.
+
+The processed data supports:
+- Ecommerce Performance Analysis
+- Customer Segmentation
+- Conversion Funnel Analysis
+- Traffic Acquisition Analysis
+- Revenue Analysis
+- Customer Retention Analysis
+
+## Important Notes
+
+The original dataset is obfuscated and may contain placeholder or incomplete values.
+
+The project uses a November 2020 subset of the original dataset.
+
+The official dataset documentation does not specify a separate redistribution license for extracted CSV files. Redistribution permissions should be verified before publicly bundling the data.
+
+## Official Documentation
+
+Google Analytics 4 BigQuery Ecommerce Sample Dataset:
+https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset
