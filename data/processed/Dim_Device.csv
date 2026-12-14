@@ -1,0 +1,13 @@
+﻿Device_ID,Device_Category,Operating_System
+1,desktop,<Other>
+2,desktop,Macintosh
+3,desktop,Web
+4,desktop,Windows
+5,mobile,<Other>
+6,mobile,Android
+7,mobile,Web
+8,mobile,iOS
+9,tablet,Android
+10,tablet,Web
+11,tablet,Windows
+12,tablet,iOS

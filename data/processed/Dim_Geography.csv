@@ -1,0 +1,728 @@
+﻿Geography_ID,Country,City
+1,(not set),(not set)
+2,Albania,(not set)
+3,Algeria,(not set)
+4,Argentina,(not set)
+5,Argentina,Buenos Aires
+6,Armenia,Yerevan
+7,Australia,(not set)
+8,Australia,Adelaide
+9,Australia,Brisbane
+10,Australia,Canberra
+11,Australia,Melbourne
+12,Australia,Perth
+13,Australia,Sydney
+14,Austria,(not set)
+15,Austria,Vienna
+16,Azerbaijan,Baku
+17,Bahamas,Nassau
+18,Bahrain,(not set)
+19,Bangladesh,(not set)
+20,Bangladesh,Dhaka
+21,Belarus,Minsk
+22,Belgium,(not set)
+23,Belgium,Antwerp
+24,Belgium,Brussels
+25,Belgium,Ghent
+26,Bolivia,(not set)
+27,Bosnia & Herzegovina,(not set)
+28,Brazil,(not set)
+29,Brazil,Belo Horizonte
+30,Brazil,Brasilia
+31,Brazil,Curitiba
+32,Brazil,Porto Alegre
+33,Brazil,Rio de Janeiro
+34,Brazil,Sao Paulo
+35,Bulgaria,(not set)
+36,Bulgaria,Sofia
+37,Cambodia,Phnom Penh
+38,Canada,(not set)
+39,Canada,Abbotsford
+40,Canada,Ajax
+41,Canada,Aurora
+42,Canada,Barrie
+43,Canada,Brampton
+44,Canada,Brantford
+45,Canada,Burlington
+46,Canada,Burnaby
+47,Canada,Calgary
+48,Canada,Cambridge
+49,Canada,Chatham-Kent
+50,Canada,Coquitlam
+51,Canada,Dartmouth
+52,Canada,Edmonton
+53,Canada,Fredericton
+54,Canada,Gatineau
+55,Canada,Granby
+56,Canada,Greater Sudbury
+57,Canada,Guelph
+58,Canada,Halifax
+59,Canada,Hamilton
+60,Canada,Kelowna
+61,Canada,Kingston
+62,Canada,Kitchener
+63,Canada,Langley Township
+64,Canada,Laval
+65,Canada,Lethbridge
+66,Canada,Levis
+67,Canada,London
+68,Canada,Longueuil
+69,Canada,Maple Ridge
+70,Canada,Markham
+71,Canada,Milton
+72,Canada,Mississauga
+73,Canada,Moncton
+74,Canada,Montreal
+75,Canada,Nanaimo
+76,Canada,Newmarket
+77,Canada,North Vancouver
+78,Canada,Oakville
+79,Canada,Oshawa
+80,Canada,Ottawa
+81,Canada,Pickering
+82,Canada,Port Coquitlam
+83,Canada,Quebec City
+84,Canada,Regina
+85,Canada,Richmond
+86,Canada,Richmond Hill
+87,Canada,Saguenay
+88,Canada,Saint John
+89,Canada,Saint-Jean-sur-Richelieu
+90,Canada,Saint-Jerome
+91,Canada,Salmon Arm
+92,Canada,Saskatoon
+93,Canada,Sherbrooke
+94,Canada,Sherwood Park
+95,Canada,St. Catharines
+96,Canada,St. John's
+97,Canada,Surrey
+98,Canada,Terrebonne
+99,Canada,Thunder Bay
+100,Canada,Toronto
+101,Canada,Vancouver
+102,Canada,Vaudreuil-Dorion
+103,Canada,Vaughan
+104,Canada,Victoria
+105,Canada,Waterloo
+106,Canada,Windsor
+107,Canada,Winnipeg
+108,Canada,Woodstock
+109,Chile,(not set)
+110,Chile,Santiago
+111,China,(not set)
+112,China,Beijing
+113,China,Chengdu
+114,China,Dongguan
+115,China,Guangzhou
+116,China,Guiyang
+117,China,Hangzhou
+118,China,Nanjing
+119,China,Qingdao
+120,China,Shanghai
+121,China,Shenzhen
+122,China,Suzhou
+123,China,Xiamen
+124,Colombia,(not set)
+125,Colombia,Bogota
+126,Colombia,Cali
+127,Colombia,Medellin
+128,Costa Rica,(not set)
+129,Costa Rica,San Jose
+130,Croatia,(not set)
+131,Croatia,Zagreb
+132,Cyprus,(not set)
+133,Czechia,(not set)
+134,Czechia,Prague
+135,Denmark,(not set)
+136,Denmark,Aarhus
+137,Denmark,Copenhagen
+138,Dominican Republic,(not set)
+139,Dominican Republic,Santo Domingo
+140,Ecuador,(not set)
+141,Ecuador,Quito
+142,Egypt,(not set)
+143,Egypt,Alexandria
+144,Egypt,Cairo
+145,Egypt,New Cairo City
+146,El Salvador,San Salvador
+147,Estonia,Tallinn
+148,Finland,(not set)
+149,Finland,Helsinki
+150,France,(not set)
+151,France,Bordeaux
+152,France,Lille
+153,France,Lyon
+154,France,Marseille
+155,France,Montpellier
+156,France,Nantes
+157,France,Paris
+158,France,Rennes
+159,France,Toulouse
+160,Georgia,Tbilisi
+161,Germany,(not set)
+162,Germany,Berlin
+163,Germany,Cologne
+164,Germany,Dusseldorf
+165,Germany,Frankfurt
+166,Germany,Hamburg
+167,Germany,Hanover
+168,Germany,Munich
+169,Germany,Norderstedt
+170,Germany,Nuremberg
+171,Germany,Stuttgart
+172,Ghana,Accra
+173,Greece,(not set)
+174,Greece,Athens
+175,Greece,Thessaloniki
+176,Guatemala,Guatemala City
+177,Honduras,(not set)
+178,Hong Kong,(not set)
+179,Hungary,(not set)
+180,Hungary,Budapest
+181,Iceland,Reykjavik
+182,India,(not set)
+183,India,Agra
+184,India,Ahmedabad
+185,India,Aligarh
+186,India,Bardhaman
+187,India,Bengaluru
+188,India,Bhopal
+189,India,Bhubaneswar
+190,India,Chandigarh
+191,India,Chennai
+192,India,Coimbatore
+193,India,Dehradun
+194,India,Delhi
+195,India,Faridabad
+196,India,Ghaziabad
+197,India,Gurgaon
+198,India,Guwahati
+199,India,Hyderabad
+200,India,Imphal
+201,India,Indore
+202,India,Jaipur
+203,India,Jammu
+204,India,Jodhpur
+205,India,Kanpur
+206,India,Kochi
+207,India,Kolkata
+208,India,Lucknow
+209,India,Ludhiana
+210,India,Meerut
+211,India,Mira Bhayandar
+212,India,Mumbai
+213,India,Mysuru
+214,India,Nagpur
+215,India,Navi Mumbai
+216,India,New Delhi
+217,India,Noida
+218,India,Panipat
+219,India,Patna
+220,India,Pimpri-Chinchwad
+221,India,Pune
+222,India,Raipur
+223,India,Rajkot
+224,India,Ranchi
+225,India,Sahibzada Ajit Singh Nagar
+226,India,Secunderabad
+227,India,Shimla
+228,India,Siliguri
+229,India,Surat
+230,India,Thane
+231,India,Thiruvananthapuram
+232,India,Thrissur
+233,India,Tirupati
+234,India,Udaipur
+235,India,Vadodara
+236,India,Varanasi
+237,India,Vijayawada
+238,India,Visakhapatnam
+239,Indonesia,(not set)
+240,Indonesia,Bandung
+241,Indonesia,Batam
+242,Indonesia,Bekasi
+243,Indonesia,Depok
+244,Indonesia,Jakarta
+245,Indonesia,Makassar
+246,Indonesia,Medan
+247,Indonesia,Semarang
+248,Indonesia,South Tangerang
+249,Indonesia,Surabaya
+250,Indonesia,Tangerang
+251,Iraq,(not set)
+252,Ireland,(not set)
+253,Ireland,Cork
+254,Ireland,Dublin
+255,Israel,(not set)
+256,Israel,Petah Tikva
+257,Israel,Tel Aviv-Yafo
+258,Italy,(not set)
+259,Italy,Bari
+260,Italy,Bologna
+261,Italy,Brescia
+262,Italy,Florence
+263,Italy,Milan
+264,Italy,Monza
+265,Italy,Naples
+266,Italy,Rome
+267,Italy,Turin
+268,Italy,Verona
+269,Italy,Vicenza
+270,Jamaica,(not set)
+271,Japan,(not set)
+272,Japan,Chiyoda City
+273,Japan,Chuo City
+274,Japan,Fukuoka
+275,Japan,Kawasaki
+276,Japan,Minato City
+277,Japan,Nagoya
+278,Japan,Osaka
+279,Japan,Ota City
+280,Japan,Setagaya City
+281,Japan,Shibuya City
+282,Japan,Shinagawa City
+283,Japan,Shinjuku City
+284,Japan,Yokohama
+285,Jordan,(not set)
+286,Kazakhstan,(not set)
+287,Kazakhstan,Almaty
+288,Kenya,Nairobi
+289,Kosovo,(not set)
+290,Kuwait,(not set)
+291,Latvia,Riga
+292,Lebanon,Beirut
+293,Lithuania,(not set)
+294,Lithuania,Vilnius
+295,Luxembourg,Luxembourg
+296,Macao,Macau
+297,Malaysia,(not set)
+298,Malaysia,Johor Bahru
+299,Malaysia,Kuala Lumpur
+300,Malaysia,Petaling Jaya
+301,Malaysia,Puchong
+302,Malaysia,Shah Alam
+303,Malta,(not set)
+304,Mexico,(not set)
+305,Mexico,Ciudad Juarez
+306,Mexico,Guadalajara
+307,Mexico,Mexicali
+308,Mexico,Mexico City
+309,Mexico,Monterrey
+310,Mexico,Santiago de Queretaro
+311,Mexico,Tijuana
+312,Mongolia,Ulaanbaatar
+313,Morocco,(not set)
+314,Morocco,Casablanca
+315,Myanmar (Burma),Yangon
+316,Nepal,Kathmandu
+317,Netherlands,(not set)
+318,Netherlands,Almere
+319,Netherlands,Amsterdam
+320,Netherlands,Breda
+321,Netherlands,Eindhoven
+322,Netherlands,Rotterdam
+323,Netherlands,The Hague
+324,Netherlands,Utrecht
+325,New Zealand,(not set)
+326,New Zealand,Auckland
+327,Nigeria,(not set)
+328,Nigeria,Lagos
+329,North Macedonia,(not set)
+330,Norway,(not set)
+331,Norway,Oslo Municipality
+332,Oman,(not set)
+333,Pakistan,(not set)
+334,Pakistan,Islamabad
+335,Pakistan,Karachi
+336,Pakistan,Lahore
+337,Pakistan,Rawalpindi
+338,Pakistan,Sialkot
+339,Palestine,(not set)
+340,Panama,Panama City
+341,Paraguay,(not set)
+342,Peru,(not set)
+343,Philippines,(not set)
+344,Philippines,Cebu City
+345,Philippines,Makati
+346,Philippines,Manila
+347,Philippines,Meycauayan
+348,Philippines,Quezon City
+349,Poland,(not set)
+350,Poland,Gdansk
+351,Poland,Katowice
+352,Poland,Krakow
+353,Poland,Lodz
+354,Poland,Poznan
+355,Poland,Warsaw
+356,Poland,Wroclaw
+357,Portugal,(not set)
+358,Portugal,Lisbon
+359,Portugal,Porto
+360,Puerto Rico,(not set)
+361,Puerto Rico,San Juan
+362,Qatar,Doha
+363,Romania,(not set)
+364,Romania,Bucharest
+365,Romania,Cluj-Napoca
+366,Russia,(not set)
+367,Russia,Moscow
+368,Russia,Saint Petersburg
+369,Saudi Arabia,(not set)
+370,Saudi Arabia,Dammam
+371,Saudi Arabia,Jeddah
+372,Saudi Arabia,Riyadh
+373,Serbia,(not set)
+374,Serbia,Belgrade
+375,Singapore,(not set)
+376,Singapore,Singapore
+377,Slovakia,(not set)
+378,Slovakia,Bratislava
+379,Slovenia,(not set)
+380,Slovenia,Ljubljana
+381,South Africa,(not set)
+382,South Africa,Cape Town
+383,South Africa,Johannesburg
+384,South Korea,(not set)
+385,South Korea,Busan
+386,South Korea,Cheonan-si
+387,South Korea,Daegu
+388,South Korea,Daejeon
+389,South Korea,Goyang-si
+390,South Korea,Incheon
+391,South Korea,Seongnam-si
+392,South Korea,Seoul
+393,South Korea,Suwon-si
+394,South Korea,Ulsan
+395,South Korea,Yongin-si
+396,Spain,(not set)
+397,Spain,Alicante
+398,Spain,Barcelona
+399,Spain,Bilbao
+400,Spain,Granada
+401,Spain,Jerez de la Frontera
+402,Spain,Madrid
+403,Spain,Malaga
+404,Spain,Palma
+405,Spain,Pozuelo de Alarcon
+406,Spain,Seville
+407,Spain,Valencia
+408,Spain,Zaragoza
+409,Sri Lanka,(not set)
+410,Sri Lanka,Colombo
+411,Sweden,(not set)
+412,Sweden,Gothenburg
+413,Sweden,Malmo
+414,Sweden,Stockholm
+415,Switzerland,(not set)
+416,Switzerland,Bern
+417,Switzerland,Geneva
+418,Switzerland,Lausanne
+419,Switzerland,Zurich
+420,Taiwan,(not set)
+421,Taiwan,Longtan District
+422,Taiwan,Neipu Township
+423,Taiwan,Taoyuan District
+424,Taiwan,Zhongli District
+425,Thailand,(not set)
+426,Thailand,Bangkok
+427,Trinidad & Tobago,(not set)
+428,Tunisia,Tunis
+429,Turkey,(not set)
+430,Turkey,Adana
+431,Turkey,Ankara
+432,Turkey,Antalya
+433,Turkey,Bursa
+434,Turkey,Istanbul
+435,Turkey,Izmir
+436,Turkey,Konya
+437,Ukraine,(not set)
+438,Ukraine,Dnipro
+439,Ukraine,Kharkiv
+440,Ukraine,Kyiv
+441,Ukraine,Lviv
+442,Ukraine,Odesa
+443,United Arab Emirates,(not set)
+444,United Arab Emirates,Abu Dhabi
+445,United Arab Emirates,Dubai
+446,United Arab Emirates,Sharjah
+447,United Kingdom,(not set)
+448,United Kingdom,Birmingham
+449,United Kingdom,Bristol
+450,United Kingdom,Cardiff
+451,United Kingdom,Coventry
+452,United Kingdom,Croydon
+453,United Kingdom,Edinburgh
+454,United Kingdom,Glasgow
+455,United Kingdom,Leeds
+456,United Kingdom,Liverpool
+457,United Kingdom,London
+458,United Kingdom,Manchester
+459,United Kingdom,Newcastle upon Tyne
+460,United Kingdom,Nottingham
+461,United Kingdom,Reading
+462,United Kingdom,Sheffield
+463,United Kingdom,Slough
+464,United States,(not set)
+465,United States,Alameda
+466,United States,Albany
+467,United States,Albuquerque
+468,United States,Alexandria
+469,United States,Anaheim
+470,United States,Ann Arbor
+471,United States,Arlington
+472,United States,Arlington Heights
+473,United States,Ashburn
+474,United States,Asheville
+475,United States,Atlanta
+476,United States,Auburn
+477,United States,Aurora
+478,United States,Austin
+479,United States,Bakersfield
+480,United States,Baltimore
+481,United States,Baton Rouge
+482,United States,Beaverton
+483,United States,Bellevue
+484,United States,Berkeley
+485,United States,Bethesda
+486,United States,Birmingham
+487,United States,Blackhawk
+488,United States,Boardman
+489,United States,Boca Raton
+490,United States,Boise
+491,United States,Boston
+492,United States,Boulder
+493,United States,Brentwood
+494,United States,Broken Arrow
+495,United States,Buffalo
+496,United States,Burlingame
+497,United States,Cambridge
+498,United States,Campbell
+499,United States,Cary
+500,United States,Cedar Rapids
+501,United States,Champaign
+502,United States,Chandler
+503,United States,Chantilly
+504,United States,Charleston
+505,United States,Charlotte
+506,United States,Charlottesville
+507,United States,Chattanooga
+508,United States,Cherry Hill
+509,United States,Chesapeake
+510,United States,Cheyenne
+511,United States,Chicago
+512,United States,Chula Vista
+513,United States,Cincinnati
+514,United States,Clarksville
+515,United States,Clermont
+516,United States,Cleveland
+517,United States,Clifton
+518,United States,Coffeyville
+519,United States,College Station
+520,United States,Colorado Springs
+521,United States,Columbia
+522,United States,Columbus
+523,United States,Concord
+524,United States,Corpus Christi
+525,United States,Costa Mesa
+526,United States,Cumming
+527,United States,Cupertino
+528,United States,Cypress
+529,United States,Dallas
+530,United States,Daly City
+531,United States,Danville
+532,United States,Denver
+533,United States,Des Moines
+534,United States,Detroit
+535,United States,Dublin
+536,United States,Durham
+537,United States,Eau Claire
+538,United States,Edison
+539,United States,El Paso
+540,United States,Elgin
+541,United States,Elk Grove
+542,United States,Eugene
+543,United States,Evanston
+544,United States,Everett
+545,United States,Fairfield
+546,United States,Farmington Hills
+547,United States,Fontana
+548,United States,Fort Lauderdale
+549,United States,Fort Wayne
+550,United States,Fort Worth
+551,United States,Foster City
+552,United States,Franklin
+553,United States,Fremont
+554,United States,Fresno
+555,United States,Frisco
+556,United States,Gainesville
+557,United States,Germantown
+558,United States,Gilbert
+559,United States,Glendale
+560,United States,Goose Creek
+561,United States,Gowanda
+562,United States,Grand Rapids
+563,United States,Greensboro
+564,United States,Hartford
+565,United States,Hayward
+566,United States,Hialeah
+567,United States,Hollywood
+568,United States,Honolulu
+569,United States,Hoover
+570,United States,Houston
+571,United States,Huntsville
+572,United States,Indianapolis
+573,United States,Irvine
+574,United States,Irving
+575,United States,Jackson
+576,United States,Jacksonville
+577,United States,Jersey City
+578,United States,Johns Creek
+579,United States,Kalamazoo
+580,United States,Kansas City
+581,United States,Kirkland
+582,United States,Knoxville
+583,United States,Lakewood
+584,United States,Lancaster
+585,United States,Laredo
+586,United States,Las Vegas
+587,United States,Lawrenceville
+588,United States,Lexington
+589,United States,Lincoln
+590,United States,Little Rock
+591,United States,Livermore
+592,United States,Livonia
+593,United States,Long Beach
+594,United States,Los Altos
+595,United States,Los Angeles
+596,United States,Los Gatos
+597,United States,Louisville
+598,United States,Lubbock
+599,United States,Madison
+600,United States,Malden
+601,United States,Manchester
+602,United States,Marietta
+603,United States,McKinney
+604,United States,McLean
+605,United States,Memphis
+606,United States,Menlo Park
+607,United States,Mesa
+608,United States,Mesquite
+609,United States,Metairie
+610,United States,Miami
+611,United States,Milpitas
+612,United States,Milwaukee
+613,United States,Minneapolis
+614,United States,Mission Viejo
+615,United States,Mobile
+616,United States,Modesto
+617,United States,Montgomery
+618,United States,Morgan Hill
+619,United States,Mountain View
+620,United States,Murfreesboro
+621,United States,Naperville
+622,United States,Nashville
+623,United States,New Orleans
+624,United States,New York
+625,United States,Newark
+626,United States,Norfolk
+627,United States,North Bergen
+628,United States,North Creek
+629,United States,Oakland
+630,United States,Oklahoma City
+631,United States,Omaha
+632,United States,Ontario
+633,United States,Orlando
+634,United States,Pacifica
+635,United States,Palo Alto
+636,United States,Paramus
+637,United States,Parsons
+638,United States,Pasadena
+639,United States,Pflugerville
+640,United States,Philadelphia
+641,United States,Phoenix
+642,United States,Pittsburgh
+643,United States,Plano
+644,United States,Pleasanton
+645,United States,Portland
+646,United States,Providence
+647,United States,Quincy
+648,United States,Raleigh
+649,United States,Rancho Cucamonga
+650,United States,Redmond
+651,United States,Redondo Beach
+652,United States,Redwood City
+653,United States,Reno
+654,United States,Reston
+655,United States,Richardson
+656,United States,Richmond
+657,United States,Riverside
+658,United States,Rochester
+659,United States,Rockford
+660,United States,Roseville
+661,United States,Roslyn Heights
+662,United States,Round Rock
+663,United States,Sacramento
+664,United States,Saint Paul
+665,United States,Salinas
+666,United States,Salt Lake City
+667,United States,Sammamish
+668,United States,San Antonio
+669,United States,San Bruno
+670,United States,San Carlos
+671,United States,San Diego
+672,United States,San Francisco
+673,United States,San Jose
+674,United States,San Leandro
+675,United States,San Mateo
+676,United States,San Rafael
+677,United States,San Ramon
+678,United States,Sandy Springs
+679,United States,Santa Ana
+680,United States,Santa Clara
+681,United States,Santa Clarita
+682,United States,Santa Cruz
+683,United States,Santa Monica
+684,United States,Saratoga
+685,United States,Schaumburg
+686,United States,Scottsdale
+687,United States,Seattle
+688,United States,Secaucus
+689,United States,Sioux Falls
+690,United States,Smyrna
+691,United States,Somerville
+692,United States,South San Francisco
+693,United States,Spokane
+694,United States,Springfield
+695,United States,St. Louis
+696,United States,St. Petersburg
+697,United States,Stamford
+698,United States,Stockton
+699,United States,Sugar Land
+700,United States,Sunnyvale
+701,United States,Tacoma
+702,United States,Tampa
+703,United States,Tempe
+704,United States,The Woodlands
+705,United States,Thornton
+706,United States,Toledo
+707,United States,Tucson
+708,United States,Tulsa
+709,United States,Turner
+710,United States,Union City
+711,United States,Vancouver
+712,United States,Virginia Beach
+713,United States,Vista
+714,United States,Walnut Creek
+715,United States,Washington
+716,United States,Waukesha
+717,United States,West Palm Beach
+718,United States,Wichita
+719,United States,Winston-Salem
+720,United States,Worcester
+721,United States,Yonkers
+722,United States,Yorba Linda
+723,Uruguay,Montevideo
+724,Venezuela,(not set)
+725,Vietnam,(not set)
+726,Vietnam,Hanoi
+727,Vietnam,Ho Chi Minh City
