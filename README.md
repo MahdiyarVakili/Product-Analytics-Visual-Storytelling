@@ -1,26 +1,36 @@
 # Product Analytics & Visual Storytelling
 
-### E-commerce Analytics | Power BI | DAX | Python | Customer Behavior
+### E-commerce Analytics | Power BI | DAX | Python | Data Modeling | Customer Analytics
 
-A comprehensive Power BI case study exploring e-commerce performance, customer behavior, conversion, revenue, engagement, retention, and customer segmentation.
+An end-to-end e-commerce analytics case study built with Power BI and Python, focused on understanding customer behavior, conversion performance, revenue, engagement, acquisition, retention, and customer segmentation.
 
-This project transforms raw Google Analytics 4 event data into an interactive, multi-page analytical report, supported by a reproducible Python ETL pipeline, a structured analytical data model, and independent data validation.
+The project transforms Google Analytics 4 event-level data into a structured analytical data model and a Persian-language interactive Power BI report, supported by a reproducible Python ETL pipeline, independent data validation, and detailed technical documentation.
 
-**Project Highlights**
+**Author:** Mahdiyar Vakili
 
-- 10 interactive Power BI report pages
-- 83 DAX measures
-- 2 fact tables and 5 shared dimensions
-- RFM customer segmentation
-- Cohort-based retention analysis
-- Python-based ETL and data validation
-- 27 independent CSV integrity checks passed
+---
+
+## Project Highlights
+
+| Component | Description |
+|---|---|
+| Power BI Report | 10 pages (9 visible + 1 hidden drill-through page) |
+| DAX | 83 explicit measures |
+| Data Model | 2 fact tables and 5 shared dimensions |
+| Visualizations | 273 visual definitions |
+| Customer Analytics | RFM segmentation |
+| Retention | Cohort-based D1–7 and D8–14 analysis |
+| Data Engineering | Python-based ETL pipeline |
+| Data Quality | 27 independent CSV integrity checks passed |
+| Documentation | Technical documentation and Persian case study |
 
 ---
 
 ## Dashboard Preview
 
-The report provides an interactive overview of e-commerce performance, customer behavior, acquisition channels, revenue, segmentation, and retention.
+The Power BI report provides an interactive overview of e-commerce performance, customer behavior, acquisition channels, revenue, customer segmentation, and retention.
+
+The report interface and visual labels are primarily in Persian. The accompanying technical documentation is in English.
 
 ### 1. Executive Overview
 
@@ -32,7 +42,7 @@ High-level business performance, revenue trends, sessions, users, and conversion
 
 ### 2. Customer Purchase Journey
 
-Conversion funnel analysis, checkout behavior, and customer drop-off across purchase stages.
+Conversion funnel analysis, checkout behavior, stage overlap, and customer drop-off across purchase stages.
 
 <p align="center">
   <img src="assets/screenshots/02_purchase_journey.png" width="900" alt="Customer Purchase Journey">
@@ -54,59 +64,134 @@ Cohort-based retention analysis and returning customer behavior.
   <img src="assets/screenshots/09_retention_cohorts.png" width="900" alt="Customer Retention Analysis">
 </p>
 
+Additional dashboard screenshots are available in `assets/screenshots/`.
+
+---
+
+## Report Pages
+
+The report contains ten pages: nine visible pages and one hidden city detail page.
+
+| Page | Analytical Focus |
+|---|---|
+| Executive Overview | Overall business performance and core KPIs |
+| Purchase Journey | Funnel stages and conversion drop-offs |
+| Customer Segmentation | RFM scores and customer segments |
+| Customer Retention | Cohort-based customer retention |
+| Revenue & Sales | Revenue trends and monetization |
+| User Engagement | Session duration and activity patterns |
+| Acquisition Channels | Traffic sources, revenue share, and conversion |
+| Devices | Device category and operating system performance |
+| Geography | Country-level conversion and revenue analysis |
+| City Details | Hidden city-level drill-through analysis |
+
+The report includes 273 visual definitions and 10 bookmark definitions.
+
+See [Report Design](docs/report_design.md) for the visual inventory and actual field bindings.
+
 ---
 
 ## Key Analytical Results
 
-**Observation Period:** November 1–30, 2020  
-**Calculation Basis:** Independent CSV calculations, without filters.
+**Observation Period:** November 1–30, 2020
+
+**Calculation Basis:** Independent CSV calculations, without report filters. These are baseline observations, not a live Power BI engine evaluation.
 
 | KPI | Observed Value |
 |---|---:|
-| Events | 274,498 |
-| Sessions | 107,210 |
-| Users | 78,738 |
+| Total Events | 274,498 |
+| Total Sessions | 107,210 |
+| Distinct Users | 78,738 |
+| Purchase Events | 2,054 |
+| Purchasing Users | 1,532 |
 | Purchase Sessions | 1,617 |
 | Session Conversion Rate | 1.51% |
+| User Conversion Rate | 1.95% |
 | Recorded Revenue | 144,260 |
 | Purchase Revenue Coverage | 97.27% |
 
-**Important observations:**
+**Important:** Revenue currency has not been independently verified. Purchase revenue coverage represents the proportion of purchase events with a nonblank recorded revenue value (1,998 out of 2,054). It does not represent the percentage of total monetary revenue captured.
 
-- The data contain checkout paths without corresponding cart events.
-- A considerable number of sessions contain only one event.
-- The currency associated with recorded revenue has not been independently verified.
-- All 27 independent CSV integrity checks passed.
+### Key Observations
 
-For detailed evidence and interpretation, see [Business Insights](docs/business_insights.md).
+- A considerable number of checkout sessions have no corresponding add-to-cart event.
+- Many sessions contain only one recorded event.
+- Some purchase events have missing revenue values.
+- Mobile conversion is slightly higher than desktop in the observed sample.
+- Acquisition and geographic comparisons require consideration of traffic mix and revenue coverage.
+
+For detailed calculations, evidence, and conditional recommendations, see [Business Insights](docs/business_insights.md).
 
 ---
 
-## Project Architecture
+## Business Questions
 
-The project combines a Power BI semantic model, Python-based data preparation, independent validation, and technical documentation.
+The report addresses several product and business analytics questions.
 
-### Analytical Data Model
+| Analytical Area | Business Question |
+|---|---|
+| Executive Performance | How much activity, conversion, and recorded revenue are observed? |
+| Revenue | How does recorded revenue vary across dates and traffic sources? |
+| Conversion Funnel | Where do sessions lack expected purchase-stage events? |
+| Engagement | How do session duration and activity vary by customer and device? |
+| Customer Segmentation | Which customers show recent, repeated, or high-value purchasing behavior? |
+| Retention | Do first-observed customer cohorts return within days 1–7 or 8–14? |
+| Device Analytics | How do conversion and engagement differ across devices? |
+| Geography | Which countries show relative conversion and monetization opportunities? |
+| Acquisition | Which traffic sources have a higher revenue share relative to session share? |
 
-The semantic model follows a fact constellation design consisting of:
+See [Business Requirements](docs/business_requirements.md) for the complete analytical scope and its boundaries.
+
+---
+
+## Data Model & Architecture
+
+The semantic model follows a fact constellation design.
+
+### Model Components
+
+**Fact Tables**
+
+- `Fact_Events` — event-level behavioral data.
+- `Fact_Sessions` — session-level aggregated behavioral data.
+
+**Shared Dimensions**
+
+- `Dim_Customers`
+- `Dim_Date`
+- `Dim_Device`
+- `Dim_Geography`
+- `Dim_Traffic`
+
+The model also contains a disconnected calculated `Funnel_Stages` selector and system-generated local date tables.
+
+The five shared dimensions filter both fact tables. The two fact tables do not have a direct physical relationship.
+
+### Model Characteristics
 
 - 2 fact tables
 - 5 shared dimensions
-- 83 DAX measures
+- 10 shared dimension-to-fact relationships
+- 83 explicit DAX measures
+- Import-mode CSV data sources
+- A shared Power Query `DataFolder` parameter
 
-The model supports analysis across customer behavior, sessions, acquisition, devices, geography, revenue, and retention.
+See [Data Model Documentation](docs/data_model.md) and [Data Dictionary](docs/data_dictionary.md).
 
-See [Data Model Documentation](docs/data_model.md).
+---
 
-### Technology Stack
+## Technology Stack
 
 | Technology | Purpose |
 |---|---|
 | Power BI Desktop | Interactive reporting and visualization |
 | DAX | Business metrics and analytical calculations |
-| PBIP / PBIR / TMDL | Power BI project and semantic model definitions |
+| PBIP | Power BI project structure |
+| PBIR | Report definition format |
+| TMDL | Semantic model definitions |
 | Python | Data processing and validation |
 | Pandas | Data transformation and integrity checks |
+| NumPy | Numerical operations |
 | Jupyter Notebook | Reproducible ETL workflow |
 | PowerShell | Local data path configuration |
 | CSV | Analytical data storage |
@@ -123,8 +208,25 @@ Product-Analytics-Visual-Storytelling/
 │
 ├── data/
 │   └── processed/
+│       ├── Dim_Customers.csv
+│       ├── Dim_Date.csv
+│       ├── Dim_Device.csv
+│       ├── Dim_Geography.csv
+│       ├── Dim_Traffic.csv
+│       ├── Fact_Events.csv
+│       └── Fact_Sessions.csv
 │
 ├── docs/
+│   ├── business_requirements.md
+│   ├── data_dictionary.md
+│   ├── data_model.md
+│   ├── kpi_definitions.md
+│   ├── report_design.md
+│   ├── business_insights.md
+│   ├── data_validation.md
+│   ├── validation_and_limitations.md
+│   ├── final_review.md
+│   └── Product_Analytics_Case_Study_FA.docx
 │
 ├── notebooks/
 │   └── Ecommerce_Product_BI.ipynb
@@ -137,34 +239,51 @@ Product-Analytics-Visual-Storytelling/
 └── README.md
 ```
 
-**Note:** The complete Power BI project and the original raw dataset are distributed separately through GitHub Releases to keep the main repository manageable.
+**Distribution note:**
+
+The seven processed CSV files are included in the repository.
+
+The raw event CSV and complete Power BI PBIP project are distributed separately through GitHub Releases.
+
+The `data/raw/` directory must be created locally when downloading the raw dataset.
 
 ---
 
 ## Downloads
 
-The complete project package and original raw dataset are available in the GitHub Release.
+The complete Power BI project and supplied raw event dataset are available in the GitHub Release.
 
 ### Latest Release: v1.0.0
 
-[Download Project Files – GitHub Releases](https://github.com/MahdiyarVakili/Product-Analytics-Visual-Storytelling/releases/tag/v1.0.0)
+**[Download Project Files – GitHub Releases](https://github.com/MahdiyarVakili/Product-Analytics-Visual-Storytelling/releases/tag/v1.0.0)**
 
 | File | Description |
 |---|---|
 | `powerbi.zip` | Complete Power BI PBIP project, including Report and Semantic Model definitions |
-| `raw_ga4_events.csv` | Original raw GA4 event dataset |
+| `raw_ga4_events.csv` | Supplied raw GA4 event extract |
 
-GitHub also provides automatically generated source code archives. The two files listed above are the primary project assets.
+GitHub also provides automatically generated source code archives. The two assets above are the primary project files.
 
 ---
 
-## Open and Refresh the Power BI Project
+## Getting Started
 
-**Requirements:** Windows and a compatible version of Power BI Desktop supporting PBIP, PBIR, and TMDL.
+### Requirements
+
+To inspect and run the complete project:
+
+- Windows
+- Power BI Desktop with PBIP/PBIR/TMDL support
+- Python 3.13 (tested environment: Python 3.13.5)
+- Dependencies listed in `requirements.txt`
 
 ### Step 1. Download the Repository
 
-Download the repository using the GitHub Code → Download ZIP option and extract it to a local folder.
+Download the repository using:
+
+`Code → Download ZIP`
+
+Extract it into a local folder.
 
 ### Step 2. Download the Power BI Project
 
@@ -172,7 +291,7 @@ Download `powerbi.zip` from [Release v1.0.0](https://github.com/MahdiyarVakili/P
 
 Extract the archive into the repository root.
 
-The archive contains the `powerbi/` directory, which restores the following structure:
+The resulting structure should contain:
 
 ```text
 powerbi/
@@ -210,7 +329,9 @@ The bundled default path is:
 C:\PowerBI_Product_Analytics\data\processed
 ```
 
-### Step 4. Open and Refresh
+The seven source queries share this parameter.
+
+### Step 4. Open and Refresh the Report
 
 Open:
 
@@ -224,18 +345,17 @@ Enable the required preview features if your Power BI version requires them.
 
 Refresh the report and approve local data source access if prompted.
 
-### Step 5. Validate the Results
+### Step 5. Review the Results
 
-Compare the unfiltered report figures with the independent calculations documented in:
+Compare the unfiltered report figures with the independent CSV calculations documented in:
 
 - [Data Validation](docs/data_validation.md)
+- [Business Insights](docs/business_insights.md)
 - [Validation and Limitations](docs/validation_and_limitations.md)
 
-The seven source queries share the `DataFolder` parameter. When moving the repository, reconfigure the path before refreshing.
+**Important:** The local Power BI cache and settings are excluded from the clean project package. A refresh is required to populate the report from the supplied CSV files.
 
-**Important:** The local Power BI cache and local settings are intentionally excluded. A data refresh is required to populate the report.
-
-The PBIP project was successfully opened and refreshed in Power BI Desktop in the author's Windows environment. Other users may need to configure their local data paths before refreshing.
+The PBIP project was successfully opened and refreshed in the author's Windows environment. Other users may need to configure their local data paths before refreshing.
 
 ---
 
@@ -243,119 +363,71 @@ The PBIP project was successfully opened and refreshed in Power BI Desktop in th
 
 The project includes a read-only Python validation script.
 
-### Requirements
+It independently checks the supplied raw and processed CSV files. It does not execute DAX or replace Power BI engine validation.
 
-Python 3 and Pandas.
+### Step 1. Download the Raw Dataset
 
-### Run Validation
+Download `raw_ga4_events.csv` from [Release v1.0.0](https://github.com/MahdiyarVakili/Product-Analytics-Visual-Storytelling/releases/tag/v1.0.0).
 
-From the repository root:
+Create the following directory if it does not exist:
 
-```bash
-python scripts/validate_data.py
+```text
+data/raw/
 ```
 
-The validation checks:
+Place the downloaded file here:
 
-- Primary and foreign keys
-- Relationships between analytical tables
-- Revenue reconciliation
-- Per-session event counts
-- Purchase stage flags
+```text
+data/raw/raw_ga4_events.csv
+```
 
-All 27 independent CSV integrity checks passed during project validation.
+### Step 2. Install Dependencies
 
----
-
-## Rebuild Model Inputs (Optional)
-
-The supplied Jupyter Notebook reconstructs all seven model input tables from the original raw CSV dataset.
-
-### Requirements
-
-Python 3.13 and the dependencies listed in `requirements.txt`.
-
-### Instructions
-
-1. Download `raw_ga4_events.csv` from the GitHub Release.
-2. Place the raw dataset in the project's `data/raw/` directory.
-3. Install dependencies:
+From the repository root:
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-4. Start Jupyter Lab:
+### Step 3. Run Validation
 
 ```bash
-jupyter lab
+python scripts/validate_data.py
 ```
 
-5. Open:
+### Validation Coverage
 
-```text
-notebooks/Ecommerce_Product_BI.ipynb
-```
+The validation script checks:
 
-6. Run all cells in order.
+- Primary key uniqueness and completeness
+- Foreign key integrity
+- Dimension-to-fact references
+- Event and session key consistency
+- Raw and processed event count reconciliation
+- Recorded revenue reconciliation
+- Per-session event count consistency
+- Session duration integrity
+- Purchase funnel stage counts and flags
 
-The notebook writes reconstructed outputs to:
+**Validation Result:** All 27 independent CSV integrity checks passed during project validation.
 
-```text
-data/processed_rebuilt/
-```
-
-The original `data/processed/` baseline is protected.
-
-The final notebook cell compares exact CSV field values against the supplied baseline.
-
-Keep the original baseline inputs unless an intentional model update is required.
+See [Data Validation](docs/data_validation.md) for the complete test results.
 
 ---
 
-## Documentation
+## Rebuild Model Inputs (Optional)
 
-Detailed project documentation is available in the `docs/` directory.
+The supplied Jupyter Notebook reconstructs all seven model input tables from the supplied raw event CSV.
 
-| Document | Description |
-|---|---|
-| [Documentation Index](docs/README.md) | Documentation overview |
-| [Business Insights](docs/business_insights.md) | Analytical findings and business interpretation |
-| [Data Model](docs/data_model.md) | Model architecture and relationships |
-| [KPI Definitions](docs/kpi_definitions.md) | Business metrics and DAX definitions |
-| [Report Design](docs/report_design.md) | Dashboard design and report structure |
-| [Data Validation](docs/data_validation.md) | Independent validation results |
-| [Validation and Limitations](docs/validation_and_limitations.md) | Methodological limitations |
-| [Final Package Review](docs/final_review.md) | Final verification and package review |
+### Requirements
 
----
+- Python 3.13
+- Pandas 2.2.3
+- NumPy 2.3.5
+- JupyterLab
 
-## Data Source, Rights and Privacy
+The tested dependencies are listed in `requirements.txt`.
 
-The project uses the Google Analytics 4 Obfuscated Sample Ecommerce Dataset, hosted through the Google BigQuery Public Datasets program.
+### Instructions
 
-| Attribute | Description |
-|---|---|
-| Original Dataset | `ga4_obfuscated_sample_ecommerce` |
-| Provider | Google |
-| Website | Google Merchandise Store |
-| Analysis Period | November 2020 |
-| Source | Google Analytics 4 BigQuery Sample Ecommerce Dataset |
-
-The dataset contains obfuscated analytics data, including pseudonymous user identifiers.
-
-The dashboard documentation identifies this dataset as its original data source. However, the exact extraction process and lineage of the supplied CSV files have not been independently verified.
-
-The original dataset's applicable terms and permissions should be reviewed before redistributing its extracted data.
-
----
-
-## Project Status
-
-Version: `v1.0.0`
-
-The Power BI project was successfully opened and refreshed in the author's local Windows environment.
-
-The supplied analytical inputs passed all 27 independent integrity checks.
-
-This repository is intended to provide a reproducible analytical case study, including its Power BI report definitions, data preparation workflow, validation scripts, and supporting documentation.
+1. Download `raw_ga4_events.csv` from
