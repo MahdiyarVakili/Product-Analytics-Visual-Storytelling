@@ -1,0 +1,71 @@
+table Dim_Device
+	lineageTag: 0ac15cd0-b865-4404-a624-a16ce4670623
+
+	column Device_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 3a841b80-5fb5-421f-a0b1-1c11f7434dfc
+		summarizeBy: none
+		sourceColumn: Device_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Device_Category
+		dataType: string
+		lineageTag: a2cc698e-c2bb-4224-866f-7a4f400901e6
+		summarizeBy: none
+		sourceColumn: Device_Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Operating_System
+		dataType: string
+		lineageTag: fe45ba41-b522-44fb-aaf9-f9bf76e7aa2a
+		summarizeBy: none
+		sourceColumn: Operating_System
+
+		annotation SummarizationSetBy = Automatic
+
+	column Device_Category_FA =
+			
+			SWITCH(
+			    Dim_Device[Device_Category],
+			    "desktop", "رایانه",
+			    "mobile", "موبایل",
+			    "tablet", "تبلت",
+			    "نامشخص"
+			)
+		lineageTag: 239242a9-eed9-44ea-ae11-916bcbdc2b37
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Operating_System_FA =
+			
+			SWITCH(
+			    Dim_Device[Operating_System],
+			    "Android", "اندروید",
+			    "iOS", "iOS",
+			    "Macintosh", "مکینتاش",
+			    "Web", "وب",
+			    "Windows", "ویندوز",
+			    "<Other>", "سایر",
+			    Dim_Device[Operating_System]
+			)
+		lineageTag: 22d3beb9-20c6-474a-9a9d-d896e61b8606
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Device = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, {"\", "/"}) & "\Dim_Device.csv"),[Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Device_ID", Int64.Type}, {"Device_Category", type text}, {"Operating_System", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

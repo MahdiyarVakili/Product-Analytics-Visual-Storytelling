@@ -1,0 +1,5 @@
+expression DataFolder = "C:\PowerBI_Product_Analytics\data\processed" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 14f0e97d-761f-4f47-a536-1781bac7ed63
+
+	annotation PBI_ResultType = Text
+

@@ -1,0 +1,240 @@
+table Fact_Events
+	lineageTag: cf8b9a01-473b-4363-881f-a5a4e2317a3e
+
+	measure 'Total Events' =
+			
+			COUNTROWS(Fact_Events)
+		formatString: #,##0
+		lineageTag: 1342e802-b521-4037-ab2f-e32a6f3f2dca
+
+	measure 'Purchase Events' =
+			
+			CALCULATE(
+			    [Total Events],
+			    Fact_Events[Event_Name] = "purchase"
+			)
+		formatString: 0
+		lineageTag: 5b536be0-f038-416c-a997-ba34c71e7397
+
+	measure 'Total Revenue' =
+			
+			SUM(Fact_Events[Purchase_Revenue])
+		formatString: #,##0
+		lineageTag: cf373bca-02dd-4d8c-ba31-1c5d09df3c4b
+
+	measure 'Purchasing Users' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT(Fact_Events[Customer_Key]),
+			    Fact_Events[Event_Name] = "purchase"
+			)
+		formatString: #,##0
+		lineageTag: bb3f6de8-3952-4bb1-b175-b48b95c4202e
+
+	measure 'User Conversion Rate' =
+			
+			DIVIDE(
+			    [Purchasing Users],
+			    DISTINCTCOUNT(Fact_Events[Customer_Key])
+			)
+		formatString: 0.00%
+		lineageTag: 05c8a692-c37c-4104-bddf-4b85550d9916
+
+	measure ARPU =
+			
+			DIVIDE(
+			    [Total Revenue],
+			    DISTINCTCOUNT(Fact_Events[Customer_Key])
+			)
+		lineageTag: 0d0d4f1a-bba5-4420-8116-188a14481eb0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure ARPPU =
+			
+			DIVIDE(
+			    [Total Revenue],
+			    [Purchasing Users]
+			)
+		lineageTag: 1bbac634-e8f8-44c1-8198-48913dbafe59
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Revenue per Session' =
+			
+			DIVIDE(
+			    [Total Revenue],
+			    DISTINCTCOUNT(Fact_Events[Session_ID])
+			)
+		lineageTag: 204c6a92-181d-4760-ba7e-93a4bd04b5b5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Purchases with Recorded Revenue' =
+			
+			CALCULATE(
+			    [Purchase Events],
+			    NOT ISBLANK(Fact_Events[Purchase_Revenue])
+			)
+		formatString: 0
+		lineageTag: 79b92461-bd48-4691-b3ad-d9ebb2fe9ab5
+
+	measure 'Average Purchase Event Value' =
+			
+			DIVIDE(
+			    [Total Revenue],
+			    [Purchases with Recorded Revenue]
+			)
+		formatString: #,##0.00
+		lineageTag: 64134d04-8a92-4797-b90a-e6985fe5a014
+
+	measure 'Total Purchased Items' =
+			
+			CALCULATE(
+			    SUM(Fact_Events[Total_Item_Quantity]),
+			    Fact_Events[Event_Name] = "purchase"
+			)
+		formatString: #,##0
+		lineageTag: ec875ee9-7273-4c70-a1e7-cbfd09391520
+
+	measure 'Revenue per Item' =
+			
+			DIVIDE(
+			    [Total Revenue],
+			    [Total Purchased Items]
+			)
+		lineageTag: 4e849a10-ff6e-44d1-bf47-38d68f15022d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Cumulative Revenue' =
+			VAR LastVisibleDate = MAX(Dim_Date[Date])
+			RETURN
+			    CALCULATE(
+			        [Total Revenue],
+			        FILTER(ALLSELECTED(Dim_Date[Date]), Dim_Date[Date] <= LastVisibleDate)
+			    )
+		formatString: #,##0.00
+		lineageTag: 698ce9e1-7683-4f1c-9818-a7588fe40ff8
+
+	column Event_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 96d628f5-1ab9-4ec2-86c6-528fb4560bc9
+		summarizeBy: none
+		sourceColumn: Event_ID
+
+		annotation SummarizationSetBy = User
+
+	column Event_Time
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 2c3a328d-db8c-47da-a3cc-333a3525c8ee
+		summarizeBy: none
+		sourceColumn: Event_Time
+
+		variation Variation
+			isDefault
+			relationship: 682bebb6-776e-4903-b62a-b04b2a9cfd56
+			defaultHierarchy: LocalDateTable_2549fbee-7aea-4e9c-9a78-cd8c0eeaf09b.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Event_Name
+		dataType: string
+		lineageTag: 08831477-7beb-4ab7-9ebe-9890a08ac098
+		summarizeBy: none
+		sourceColumn: Event_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Customer_Key
+		dataType: int64
+		formatString: 0
+		lineageTag: a21e91ae-e4bc-4c3a-9396-2c2d22a18fe9
+		summarizeBy: none
+		sourceColumn: Customer_Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Session_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 39e1e812-aeb2-46fd-a690-e32a4083395f
+		summarizeBy: count
+		sourceColumn: Session_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Traffic_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 2bbddd48-3c84-4a17-a043-e305e4677d4e
+		summarizeBy: none
+		sourceColumn: Traffic_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Device_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: b92df7dd-e2f3-45e3-9763-a7b022f77ac5
+		summarizeBy: none
+		sourceColumn: Device_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Geography_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 2d5ef6d9-78a6-4018-8295-467d630e5542
+		summarizeBy: none
+		sourceColumn: Geography_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 92cf10c8-d3d1-40a9-b022-ca282f9dd3a0
+		summarizeBy: none
+		sourceColumn: Date_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Purchase_Revenue
+		dataType: double
+		lineageTag: 3ccbdeb8-ff69-4a8d-a18d-9a168de2f0d7
+		summarizeBy: sum
+		sourceColumn: Purchase_Revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Total_Item_Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: fdf2eb22-9800-44bf-be31-faeaac2896f8
+		summarizeBy: sum
+		sourceColumn: Total_Item_Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_Events = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, {"\", "/"}) & "\Fact_Events.csv"),[Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Event_ID", Int64.Type}, {"Event_Time", type text}, {"Event_Name", type text}, {"Customer_Key", Int64.Type}, {"Session_ID", Int64.Type}, {"Traffic_ID", Int64.Type}, {"Device_ID", Int64.Type}, {"Geography_ID", Int64.Type}, {"Date_ID", Int64.Type}, {"Purchase_Revenue", type text}, {"Total_Item_Quantity", type text}}),
+				    #"Changed Type with Locale" = Table.TransformColumnTypes(#"Changed Type", {{"Event_Time", type datetime}}, "en-US"),
+				    #"Changed Type with Locale1" = Table.TransformColumnTypes(#"Changed Type with Locale", {{"Purchase_Revenue", type number}}, "en-US"),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Changed Type with Locale1",{{"Total_Item_Quantity", Int64.Type}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

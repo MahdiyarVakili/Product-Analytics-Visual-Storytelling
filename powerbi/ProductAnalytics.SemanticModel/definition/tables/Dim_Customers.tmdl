@@ -1,0 +1,437 @@
+table Dim_Customers
+	lineageTag: ecb3605a-9906-4114-8904-aa9f570bb348
+
+	measure 'RFM Customers' =
+			
+			CALCULATE(
+			    COUNTROWS(Dim_Customers),
+			    Dim_Customers[Customer Status] = "RFM Eligible"
+			)
+		formatString: #,##0
+		lineageTag: 61cf7a1e-2e9c-4f4f-9240-5264fd3d63c9
+
+	measure 'Average Recency' =
+			
+			CALCULATE(
+			    AVERAGE(Dim_Customers[Recency]),
+			    Dim_Customers[Customer Status] = "RFM Eligible"
+			)
+		formatString: #,##0.00
+		lineageTag: 9885147e-8db8-4639-8225-9eaa361771b6
+
+	measure 'Average Frequency' =
+			
+			CALCULATE(
+			    AVERAGE(Dim_Customers[Frequency]),
+			    Dim_Customers[Customer Status] = "RFM Eligible"
+			)
+		formatString: #,##0.00
+		lineageTag: 0ee6affb-f28a-4661-8697-eab973a880e1
+
+	measure 'Average Monetary' =
+			
+			CALCULATE(
+			    AVERAGE(Dim_Customers[Monetary]),
+			    Dim_Customers[Customer Status] = "RFM Eligible"
+			)
+		formatString: #,##0.00
+		lineageTag: 0a8adfc4-9e6d-440a-b111-86e2db980924
+
+	measure 'Segment Customers' =
+			
+			COUNTROWS(Dim_Customers)
+		formatString: 0
+		lineageTag: e1192903-593b-40a3-813d-8c353ff5aa9f
+
+	measure 'Segment Customer Share' =
+			
+			DIVIDE(
+			    [Segment Customers],
+			    CALCULATE(
+			        [Segment Customers],
+			        ALL(Dim_Customers[Customer Segment])
+			    )
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 4b856992-dd65-49dc-895e-b055ce1b095c
+
+	measure 'Segment Revenue' =
+			
+			[Total Revenue]
+		formatString: #,##0
+		lineageTag: e3e16104-ef4d-43c9-baa5-133bf3e78099
+
+	measure 'Segment Average Revenue' =
+			
+			AVERAGE(Dim_Customers[Monetary])
+		lineageTag: 066a1000-1904-4a4c-b1c1-6b5040e88a39
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Segment Revenue Share' =
+			
+			DIVIDE(
+			    [Segment Revenue],
+			    CALCULATE(
+			        [Segment Revenue],
+			        ALL(Dim_Customers[Customer Segment])
+			    )
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 58fa61b1-d694-40b8-9771-0f15b7343f24
+
+	measure 'RFM Segment Share' =
+			
+			DIVIDE(
+			    [RFM Customers],
+			    CALCULATE(
+			        [RFM Customers],
+			        REMOVEFILTERS(Dim_Customers[Customer Segment])
+			    )
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 99f51cec-7c3f-4497-9402-79285d5e2411
+
+	measure 'RFM Total Revenue' =
+			
+			CALCULATE(
+			    SUM(Dim_Customers[Monetary]),
+			    Dim_Customers[Customer Status] = "RFM Eligible"
+			)
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: baa76723-23e6-4e03-aea1-129e39470943
+
+	measure 'RFM Customer Share' =
+			
+			DIVIDE(
+			    [RFM Customers],
+			    CALCULATE(
+			        [RFM Customers],
+			        REMOVEFILTERS(
+			            Dim_Customers[Customer Segment],
+			            Dim_Customers[Customer_Segment_FA]
+			        )
+			    )
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 4b24ca13-1ef1-45c6-9cb5-f9dd715d513e
+
+	measure 'RFM Revenue Share' =
+			
+			DIVIDE(
+			    [RFM Total Revenue],
+			    CALCULATE(
+			        [RFM Total Revenue],
+			        REMOVEFILTERS(
+			            Dim_Customers[Customer Segment],
+			            Dim_Customers[Customer_Segment_FA]
+			        )
+			    )
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 691fca4a-1d25-4709-9d42-6e7dde8706e8
+
+	column Customer_Key
+		dataType: int64
+		formatString: 0
+		lineageTag: 46a4f7a4-e319-44fe-bd48-9ad1f9119c68
+		summarizeBy: none
+		sourceColumn: Customer_Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Customer_ID
+		dataType: double
+		lineageTag: 7a4ed501-0586-4da3-84df-ad624dd4ea61
+		summarizeBy: none
+		sourceColumn: Customer_ID
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column First_Seen
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 2fe56967-bb02-4b50-a1be-6e0cf8475c8b
+		summarizeBy: none
+		sourceColumn: First_Seen
+
+		variation Variation
+			isDefault
+			relationship: 69481935-8005-4178-b2d5-4af93d6c46d4
+			defaultHierarchy: LocalDateTable_7907087a-5c4d-4551-a16c-2ba8c0111a36.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Last_Seen
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 6cc846f1-f160-4dd9-a64b-d13e74d3f685
+		summarizeBy: none
+		sourceColumn: Last_Seen
+
+		variation Variation
+			isDefault
+			relationship: 0430ae79-8f11-4987-9395-139e31307675
+			defaultHierarchy: LocalDateTable_769609cc-88db-423c-9bef-be85d8aa0e4a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Most_Observed_Country
+		dataType: string
+		lineageTag: 232eb59b-df70-424a-8e66-e63d90da26d4
+		summarizeBy: none
+		sourceColumn: Most_Observed_Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Recency =
+			
+			VAR LastPurchaseID =
+			    CALCULATE(
+			        MAX(Fact_Events[Date_ID]),
+			        Fact_Events[Event_Name] = "purchase"
+			    )
+			RETURN
+			    IF(
+			        ISBLANK(LastPurchaseID),
+			        BLANK(),
+			        DATEDIFF(
+			            DATE(
+			                INT(LastPurchaseID / 10000),
+			                MOD(INT(LastPurchaseID / 100), 100),
+			                MOD(LastPurchaseID, 100)
+			            ),
+			            DATE(2020, 12, 1),
+			            DAY
+			        )
+			    )
+		formatString: 0
+		lineageTag: d5da5ffe-e66b-4206-b5af-6ab17d26eaa4
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Frequency =
+			
+			COALESCE(
+			    CALCULATE(
+			        COUNTROWS(Fact_Sessions),
+			        Fact_Sessions[Has_purchase] = 1
+			    ),
+			    0
+			)
+		formatString: 0
+		lineageTag: 747beaa2-010e-4ca5-9736-8034de5a9f18
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Monetary =
+			
+			CALCULATE(
+			    SUM(Fact_Events[Purchase_Revenue]),
+			    Fact_Events[Event_Name] = "purchase"
+			)
+		lineageTag: bc0e3d85-5e0b-415d-8c1e-736be169d899
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Status' =
+			
+			SWITCH(
+			    TRUE(),
+			    Dim_Customers[Frequency] = 0,
+			        "Non-Purchasing User",
+			    ISBLANK(Dim_Customers[Monetary]),
+			        "Missing Revenue",
+			    "RFM Eligible"
+			)
+		lineageTag: e35d185d-d5d6-41b7-8a99-0370320c77dc
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column R_Score =
+			
+			IF(
+			    Dim_Customers[Customer Status] <> "RFM Eligible",
+			    BLANK(),
+			    SWITCH(
+			        TRUE(),
+			        Dim_Customers[Recency] <= 6, 5,
+			        Dim_Customers[Recency] <= 12, 4,
+			        Dim_Customers[Recency] <= 18, 3,
+			        Dim_Customers[Recency] <= 24, 2,
+			        1
+			    )
+			)
+		formatString: 0
+		lineageTag: d3dfacad-c451-436b-9171-5d52fd21cd3c
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column F_Score =
+			
+			IF(
+			    Dim_Customers[Customer Status] <> "RFM Eligible",
+			    BLANK(),
+			    MIN(Dim_Customers[Frequency], 5)
+			)
+		formatString: 0
+		lineageTag: cd77c0fc-59fa-4a0b-b9f0-780bfedf45d6
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column M_Score =
+			
+			VAR EligibleCustomers =
+			    FILTER(
+			        ALL(
+			            Dim_Customers[Monetary],
+			            Dim_Customers[Customer Status]
+			        ),
+			        Dim_Customers[Customer Status] = "RFM Eligible"
+			    )
+			VAR P20 =
+			    PERCENTILEX.INC(
+			        FILTER(
+			            ALL(Dim_Customers),
+			            Dim_Customers[Customer Status] = "RFM Eligible"
+			        ),
+			        Dim_Customers[Monetary],
+			        0.2
+			    )
+			VAR P40 =
+			    PERCENTILEX.INC(
+			        FILTER(
+			            ALL(Dim_Customers),
+			            Dim_Customers[Customer Status] = "RFM Eligible"
+			        ),
+			        Dim_Customers[Monetary],
+			        0.4
+			    )
+			VAR P60 =
+			    PERCENTILEX.INC(
+			        FILTER(
+			            ALL(Dim_Customers),
+			            Dim_Customers[Customer Status] = "RFM Eligible"
+			        ),
+			        Dim_Customers[Monetary],
+			        0.6
+			    )
+			VAR P80 =
+			    PERCENTILEX.INC(
+			        FILTER(
+			            ALL(Dim_Customers),
+			            Dim_Customers[Customer Status] = "RFM Eligible"
+			        ),
+			        Dim_Customers[Monetary],
+			        0.8
+			    )
+			RETURN
+			    IF(
+			        Dim_Customers[Customer Status] <> "RFM Eligible",
+			        BLANK(),
+			        SWITCH(
+			            TRUE(),
+			            Dim_Customers[Monetary] <= P20, 1,
+			            Dim_Customers[Monetary] <= P40, 2,
+			            Dim_Customers[Monetary] <= P60, 3,
+			            Dim_Customers[Monetary] <= P80, 4,
+			            5
+			        )
+			    )
+		formatString: 0
+		lineageTag: 0cf067d2-f85b-412c-9892-2fe197640ce1
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column RFM_Score =
+			
+			IF(
+			    Dim_Customers[Customer Status] = "RFM Eligible",
+			    Dim_Customers[R_Score] * 100 +
+			    Dim_Customers[F_Score] * 10 +
+			    Dim_Customers[M_Score],
+			    BLANK()
+			)
+		formatString: 0
+		lineageTag: d95296f5-bb8a-4645-8ce1-6d9479b82a3f
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Segment' =
+			
+			SWITCH(
+			    TRUE(),
+			
+			    Dim_Customers[Customer Status] = "Non-Purchasing User",
+			        "Non-Purchasing Users",
+			
+			    Dim_Customers[Customer Status] = "Missing Revenue",
+			        "Missing Revenue",
+			
+			    Dim_Customers[R_Score] >= 4 &&
+			    Dim_Customers[F_Score] >= 2 &&
+			    Dim_Customers[M_Score] >= 4,
+			        "Champions",
+			
+			    Dim_Customers[F_Score] >= 2,
+			        "Repeat Customers",
+			
+			    Dim_Customers[M_Score] >= 4,
+			        "High Value Customers",
+			
+			    Dim_Customers[R_Score] >= 4,
+			        "Recent Customers",
+			
+			    Dim_Customers[R_Score] <= 2,
+			        "Reactivation Candidates",
+			
+			    "Regular Customers"
+			)
+		lineageTag: f099784c-93be-4299-bc9b-266b36c3daa1
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Customer_Segment_FA =
+			
+			SWITCH(
+			    Dim_Customers[Customer Segment],
+			    "High Value Customers", "مشتریان ارزشمند",
+			    "Recent Customers", "خریداران اخیر",
+			    "Reactivation Candidates", "مستعد فعال‌سازی مجدد",
+			    "Regular Customers", "مشتریان عادی",
+			    "Repeat Customers", "خریداران تکراری",
+			    "Champions", "مشتریان ممتاز",
+			    "Non-Purchasing Users", "کاربران بدون خرید",
+			    "Missing Revenue", "فاقد اطلاعات درآمدی",
+			    "نامشخص"
+			)
+		lineageTag: c6d2db01-63de-48cf-97ef-1e4b370888c1
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Customers = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolder, {"\", "/"}) & "\Dim_Customers.csv"),[Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Customer_Key", Int64.Type}, {"Customer_ID", type number}, {"First_Seen", type datetime}, {"Last_Seen", type datetime}, {"Most_Observed_Country", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
